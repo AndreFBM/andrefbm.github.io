@@ -3,13 +3,12 @@
 // ════════════════════════════════════════════════════════════════
 const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
 const EMAIL = 'andrefbmonteiro@gmail.com';
 const CV_URL = 'assets/Andre_Monteiro_CV.pdf';
+const t = window.siteLanguage?.t || ((text) => text);
 
 const store = {
-  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
 };
 
@@ -20,24 +19,22 @@ document.querySelectorAll('[data-kbd]').forEach((el) => { el.textContent = isMac
 // ─── Theme ──────────────────────────────────────────────────────
 const themeBtn = document.querySelector('[data-theme-toggle]');
 const themeMeta = document.querySelector('[data-theme-color]');
-const flowHooks = [];
 
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
   const dark = theme === 'dark';
   if (themeBtn) {
     themeBtn.setAttribute('aria-pressed', String(dark));
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.setAttribute('aria-label', t(dark ? 'Switch to light mode' : 'Switch to dark mode'));
   }
-  if (themeMeta) themeMeta.setAttribute('content', dark ? '#120D1C' : '#FFF5D9');
-  flowHooks.forEach((fn) => fn());
+  if (themeMeta) themeMeta.setAttribute('content', dark ? '#282C20' : '#E8E5D8');
 };
 
 const currentTheme = () => (root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 const toggleTheme = () => {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   applyTheme(next);
-  store.set('theme', next);
+  store.set('am-theme-v2', next);
 };
 
 applyTheme(currentTheme());
@@ -115,236 +112,6 @@ if (counters.length && !reduced && 'IntersectionObserver' in window) {
   counters.forEach((el) => co.observe(el));
 }
 
-// ─── Hero name: split letters + variable-weight wave ────────────
-const letters = [];
-document.querySelectorAll('[data-wave]').forEach((line) => {
-  [...line.childNodes].forEach((node) => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const frag = document.createDocumentFragment();
-      for (const ch of node.textContent) {
-        if (!ch.trim()) { frag.append(ch); continue; }
-        const s = document.createElement('span');
-        s.className = 'ch';
-        s.textContent = ch;
-        frag.append(s);
-        letters.push(s);
-      }
-      node.replaceWith(frag);
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      node.classList.add('ch');
-      letters.push(node);
-    }
-  });
-});
-letters.forEach((s, i) => s.style.setProperty('--i', i));
-
-const hero = document.querySelector('.hero');
-if (hero && letters.length && finePointer && !reduced) {
-  let mx = -1e4;
-  let my = -1e4;
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    for (const s of letters) {
-      const r = s.getBoundingClientRect();
-      const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
-      const k = Math.max(0, 1 - d / 280);
-      s.style.fontWeight = String(Math.round(800 - k * 580));
-      s.style.transform = k > 0 ? `translateY(${(-k * 0.05).toFixed(3)}em)` : '';
-    }
-  };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-  hero.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; queue(); });
-  hero.addEventListener('pointerleave', () => { mx = -1e4; my = -1e4; queue(); });
-}
-
-// ─── Rotator ────────────────────────────────────────────────────
-const rotator = document.querySelector('[data-rotator]');
-if (rotator && !reduced) {
-  const phrases = [
-    'a desktop app for production partners',
-    'supplier orders on autopilot',
-    'an internal API for files & job tickets',
-    'pricing engines with an audit trail',
-    'test suites that try to break things',
-  ];
-  let i = 0;
-  setInterval(() => {
-    rotator.classList.add('is-out');
-    setTimeout(() => {
-      i = (i + 1) % phrases.length;
-      rotator.textContent = phrases[i];
-      rotator.classList.remove('is-out');
-    }, 280);
-  }, 2800);
-}
-
-// ─── Hero flow field (data streams) ─────────────────────────────
-const flowCanvas = document.querySelector('[data-flow]');
-if (flowCanvas && flowCanvas.getContext) {
-  const ctx = flowCanvas.getContext('2d');
-  let W = 0;
-  let H = 0;
-  let lines = [];
-  let packets = [];
-  let t = 0;
-  let raf = 0;
-  let visible = true;
-  const mouse = { x: -1e4, y: -1e4 };
-  let lineRGB = '148, 112, 219';
-  let packetRGB = '231, 45, 73';
-
-  const readColors = () => {
-    const cs = getComputedStyle(root);
-    lineRGB = cs.getPropertyValue('--flow-line').trim() || lineRGB;
-    packetRGB = cs.getPropertyValue('--flow-packet').trim() || packetRGB;
-  };
-
-  const build = () => {
-    const n = W < 700 ? 7 : 11;
-    lines = Array.from({ length: n }, (_, i) => ({
-      y0: H * (0.3 + (0.68 * (i + 0.5)) / n),
-      a: 12 + Math.random() * 30,
-      f: 0.0014 + Math.random() * 0.0024,
-      p: Math.random() * Math.PI * 2,
-      s: 0.22 + Math.random() * 0.36,
-      w: i % 3 === 0 ? 2.2 : 1.3,
-      alpha: 0.16 + Math.random() * 0.24,
-    }));
-    packets = [];
-    lines.forEach((l, i) => {
-      if (i % 2 === 0 || i === n - 1) {
-        packets.push({ line: l, x: Math.random() * W, v: 1 + Math.random() * 1.9, c: i % 4 === 0 ? 'line' : 'packet' });
-      }
-    });
-  };
-
-  const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = flowCanvas.clientWidth;
-    H = flowCanvas.clientHeight;
-    flowCanvas.width = Math.round(W * dpr);
-    flowCanvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    build();
-    if (reduced) draw();
-  };
-
-  const yAt = (l, x) => {
-    let y = l.y0 + l.a * Math.sin(x * l.f + t * l.s + l.p) + l.a * 0.45 * Math.sin(x * l.f * 2.3 - t * l.s * 1.3);
-    const dx = x - mouse.x;
-    const dy = y - mouse.y;
-    const d2 = dx * dx + dy * dy;
-    const R = 150;
-    if (d2 < R * R * 6) {
-      const k = Math.exp(-d2 / (2 * R * R));
-      y += (dy >= 0 ? 1 : -1) * k * 52;
-    }
-    return y;
-  };
-
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    for (const l of lines) {
-      ctx.beginPath();
-      for (let x = -12; x <= W + 12; x += 14) {
-        const y = yAt(l, x);
-        if (x === -12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = `rgba(${lineRGB}, ${l.alpha})`;
-      ctx.lineWidth = l.w;
-      ctx.stroke();
-    }
-    for (const p of packets) {
-      const rgb = p.c === 'packet' ? packetRGB : lineRGB;
-      for (let k = 7; k >= 0; k--) {
-        const x = p.x - k * 7;
-        const y = yAt(p.line, x);
-        ctx.beginPath();
-        ctx.arc(x, y, k === 0 ? 4.5 : Math.max(0.8, 3.4 - k * 0.38), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${k === 0 ? 0.95 : Math.max(0.05, 0.5 - k * 0.06)})`;
-        ctx.fill();
-      }
-    }
-  };
-
-  const frame = () => {
-    t += 0.016;
-    for (const p of packets) {
-      p.x += p.v;
-      if (p.x > W + 60) p.x = -40;
-    }
-    draw();
-    raf = visible ? requestAnimationFrame(frame) : 0;
-  };
-
-  readColors();
-  resize();
-  flowHooks.push(() => { readColors(); if (reduced) draw(); });
-
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(flowCanvas);
-  else window.addEventListener('resize', resize);
-
-  if (!reduced) {
-    const host = flowCanvas.parentElement;
-    host.addEventListener('pointermove', (e) => {
-      const r = flowCanvas.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    });
-    host.addEventListener('pointerleave', () => { mouse.x = -1e4; mouse.y = -1e4; });
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(frame);
-    }).observe(host);
-  }
-}
-
-// ─── Hero terminal replay ───────────────────────────────────────
-const agentBody = document.querySelector('[data-agent]');
-if (agentBody && !reduced) {
-  const lines = [...agentBody.querySelectorAll('.a-line')];
-  const typed = lines.map((l) => (l.hasAttribute('data-type') ? l.querySelector('.a-txt') : null));
-  const full = typed.map((el) => (el ? el.textContent : ''));
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  let started = false;
-
-  const play = async () => {
-    agentBody.classList.add('is-playing');
-    for (;;) {
-      lines.forEach((l, i) => {
-        l.classList.remove('on', 'typing');
-        if (typed[i]) typed[i].textContent = '';
-      });
-      await wait(500);
-      for (let i = 0; i < lines.length; i++) {
-        const l = lines[i];
-        l.classList.add('on');
-        if (typed[i]) {
-          l.classList.add('typing');
-          for (let c = 1; c <= full[i].length; c++) {
-            typed[i].textContent = full[i].slice(0, c);
-            await wait(18 + Math.random() * 38);
-          }
-          await wait(420);
-          l.classList.remove('typing');
-        } else {
-          await wait(l.classList.contains('a-slow') ? 1000 : 360);
-        }
-      }
-      await wait(5600);
-    }
-  };
-
-  new IntersectionObserver(([e], obs) => {
-    if (e.isIntersecting && !started) {
-      started = true;
-      obs.disconnect();
-      play();
-    }
-  }, { threshold: 0.3 }).observe(agentBody);
-}
-
 // ─── Copy email ─────────────────────────────────────────────────
 const copyEmail = async (labelEl) => {
   let ok = false;
@@ -355,10 +122,10 @@ const copyEmail = async (labelEl) => {
   if (labelEl) {
     const original = labelEl.dataset.original || labelEl.textContent;
     labelEl.dataset.original = original;
-    labelEl.textContent = ok ? 'copied ✓' : 'select & copy';
+    labelEl.textContent = t(ok ? 'copied ✓' : 'select & copy');
     setTimeout(() => { labelEl.textContent = original; }, 1800);
   }
-  if (ok) toast('Email copied to clipboard');
+  if (ok) toast(t('Email copied to clipboard'));
   return ok;
 };
 
@@ -375,7 +142,7 @@ function toast(msg) {
     toastEl.style.cssText = [
       'position:fixed', 'left:50%', 'bottom:24px', 'z-index:95', 'transform:translateX(-50%) translateY(20px)',
       'padding:10px 18px', 'border:2px solid var(--line)', 'border-radius:999px', 'background:var(--surface)',
-      'color:var(--text)', 'font:600 0.92rem var(--f-sans)', 'box-shadow:4px 4px 0 var(--cherry)',
+      'color:var(--text)', 'font:600 0.92rem var(--f-sans)', 'box-shadow:0 6px 24px #0002',
       'opacity:0', 'transition:opacity .2s ease, transform .25s cubic-bezier(.2,.85,.2,1)', 'pointer-events:none',
     ].join(';');
     document.body.append(toastEl);
@@ -394,7 +161,7 @@ function toast(msg) {
 
 // ─── Data rain (easter egg) ─────────────────────────────────────
 function rain() {
-  if (reduced) { toast('Rain skipped: reduced motion is on'); return; }
+  if (reduced) { toast(t('Rain skipped: reduced motion is on')); return; }
   const glyphs = ['SELECT *', '{ }', '✓ 200 OK', 'JOIN', '→ S3', 'NULL', 'async', '✺', 'pytest ✓', 'UPSERT', '[ ]', 'ETL', '∑'];
   const layer = document.createElement('div');
   layer.className = 'rain';
@@ -422,7 +189,7 @@ const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: red
 const openUrl = (url) => window.open(url, '_blank', 'noopener');
 
 const actions = [
-  { label: 'Work — shipped in 2026', icon: '◆', hint: 'section', keys: 'projects portfolio', run: () => goTo('work') },
+  { label: 'Selected work', icon: '◆', hint: 'section', keys: 'projects portfolio', run: () => goTo('work') },
   { label: 'How I work', icon: '✦', hint: 'section', keys: 'approach process spec', run: () => goTo('approach') },
   { label: 'Experience', icon: '⎇', hint: 'section', keys: 'career git log jobs', run: () => goTo('experience') },
   { label: 'Stack', icon: '≡', hint: 'section', keys: 'skills tools', run: () => goTo('stack') },
@@ -432,24 +199,25 @@ const actions = [
   { label: 'Toggle dark mode', icon: '◐', hint: 'theme', keys: 'light dark theme', run: toggleTheme },
   { label: 'Open GitHub', icon: '↗', hint: 'AndreFBM', keys: 'code repos', run: () => openUrl('https://github.com/AndreFBM') },
   { label: 'Open LinkedIn', icon: '↗', hint: 'andrefbmonteiro', keys: 'profile', run: () => openUrl('https://www.linkedin.com/in/andrefbmonteiro') },
-  { label: 'Make it rain data', icon: '✺', hint: 'surprise', keys: 'rain fun easter egg party', run: rain },
+  { label: 'Make it rain data', icon: '✺', hint: 'surprise', keys: 'rain fun easter egg party chuva', run: rain },
   { label: 'Back to top', icon: '↑', hint: 'top', keys: 'home start', run: () => goTo('top') },
-];
+].map((action) => ({ ...action, label: t(action.label), hint: t(action.hint) }));
 
 let filtered = actions;
 let active = 0;
 
+const normalizeSearch = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const renderPalette = () => {
-  const q = pInput.value.trim().toLowerCase();
+  const q = normalizeSearch(pInput.value.trim());
   filtered = q
-    ? actions.filter((a) => `${a.label} ${a.keys} ${a.hint}`.toLowerCase().includes(q))
+    ? actions.filter((a) => normalizeSearch(`${a.label} ${a.keys} ${a.hint}`).includes(q))
     : actions;
   active = Math.min(active, Math.max(filtered.length - 1, 0));
   pList.innerHTML = '';
   if (!filtered.length) {
     const li = document.createElement('li');
     li.className = 'palette-empty';
-    li.textContent = `0 rows affected — nothing matches “${q}”.`;
+    li.textContent = `${t('No commands match')} “${pInput.value.trim()}”.`;
     pList.append(li);
     pInput.removeAttribute('aria-activedescendant');
     return;
@@ -506,7 +274,7 @@ const runAction = (i) => {
   const a = filtered[i];
   if (!a) return;
   closePalette();
-  setTimeout(a.run, 60);
+  a.run();
 };
 
 if (palette && pInput && pList) {
@@ -531,10 +299,35 @@ if (palette && pInput && pList) {
   });
 }
 
-// ─── Hello, console ─────────────────────────────────────────────
-console.log(
-  '%c am. %c Hey, fellow engineer 👋',
-  'background:#9470DB;color:#1A1424;font:800 14px system-ui;padding:4px 8px;border-radius:6px',
-  'color:#E72D49;font:700 14px system-ui',
-);
-console.log(`Press ${isMac ? '⌘K' : 'Ctrl+K'} and type "rain". Or skip straight to ${EMAIL}`);
+// Mobile navigation: keep anchors available when JavaScript is disabled.
+const menuToggle = document.querySelector('[data-menu-toggle]');
+const navigation = document.querySelector('.nav-links');
+const closeMenu = () => {
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  navigation?.classList.remove('is-open');
+};
+menuToggle?.addEventListener('click', () => {
+  const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+  menuToggle.setAttribute('aria-expanded', String(open));
+  navigation?.classList.toggle('is-open', open);
+});
+navigation?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.nav')) closeMenu();
+});
+document.querySelector('[data-palette-close]')?.addEventListener('click', closePalette);
+
+// One build note at a time; native details keep this usable without JavaScript.
+const buildNotes = [...document.querySelectorAll('.build-note')];
+buildNotes.forEach((note) => {
+  note.addEventListener('toggle', () => {
+    if (!note.open) return;
+    buildNotes.forEach((other) => { if (other !== note) other.open = false; });
+  });
+});

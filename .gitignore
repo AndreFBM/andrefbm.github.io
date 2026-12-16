@@ -1,0 +1,4 @@
+# Local restore points and browser validation artifacts.
+backups/
+.preview/
+__pycache__/

@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>André Monteiro — Engenheiro de Dados</title>
+    <meta
+      name="description"
+      content="André Monteiro é engenheiro de dados em Lisboa. Desenvolve integrações, processos ETL, APIs internas e ferramentas para parceiros com Python e SQL."
+    />
+    <meta name="theme-color" content="#E8E5D8" data-theme-color />
+    <meta property="og:title" content="André Monteiro — Engenheiro de Dados" />
+    <meta
+      property="og:description"
+      content="Integrações, fluxos de dados, APIs internas e ferramentas para parceiros, desenvolvidos com Python e SQL."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://andrefbm.github.io/assets/og-card-pt.png" />
+    <meta property="og:url" content="https://andrefbm.github.io/pt.html" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <link rel="canonical" href="https://andrefbm.github.io/pt.html" />
+    <link rel="alternate" hreflang="en" href="https://andrefbm.github.io/" />
+    <link rel="alternate" hreflang="pt-PT" href="https://andrefbm.github.io/pt.html" />
+    <link rel="alternate" hreflang="x-default" href="https://andrefbm.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('am-theme-v2'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = 'light';
+        }
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+    <script src="language.js"></script>
+    <script defer src="script.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "André Monteiro",
+        "jobTitle": "Engenheiro de Dados",
+        "worksFor": { "@type": "Organization", "name": "Ask-to-Print" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lisboa",
+          "addressCountry": "Portugal"
+        },
+        "email": "mailto:andrefbmonteiro@gmail.com",
+        "url": "https://andrefbm.github.io/pt.html",
+        "sameAs": [
+          "https://www.linkedin.com/in/andrefbmonteiro",
+          "https://github.com/AndreFBM"
+        ],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Instituto Superior Técnico" },
+        "knowsAbout": [
+          "Python",
+          "SQL",
+          "ETL",
+          "Data integrations",
+          "APIs",
+          "FastAPI",
+          "Automation",
+          "Power BI"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+    <header class="site-header" data-header>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="#top" aria-label="André Monteiro, voltar ao início">
+          <span class="brand-mark" aria-hidden="true">am.</span>
+          <span class="brand-name">André Monteiro<span>Engenheiro de Dados</span></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-menu-toggle>Menu <span aria-hidden="true">+</span></button>
+        <div class="nav-links" id="navigation">
+          <a href="#work" data-nav>Projetos</a>
+          <a href="#approach" data-nav>Abordagem</a>
+          <a href="#experience" data-nav>Experiência</a>
+          <a href="#stack" data-nav>Tecnologias</a>
+          <a href="#contact" data-nav>Vamos conversar <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="nav-tools">
+          <div class="language-switch" role="group" aria-label="Idioma">
+            <a href="index.html?lang=en" lang="en" hreflang="en" data-language="en" aria-label="English">EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="pt.html" lang="pt-PT" hreflang="pt-PT" data-language="pt-PT" aria-current="page" aria-label="Português de Portugal">PT</a>
+          </div>
+          <button class="cmdk-btn" type="button" data-palette-open aria-haspopup="dialog" aria-label="Abrir menu de comandos">
+            <span class="cmdk-label">Ir para</span>
+            <kbd data-kbd>Ctrl K</kbd>
+          </button>
+          <button
+            class="theme-btn"
+            type="button"
+            data-theme-toggle
+            aria-label="Ativar modo escuro"
+            aria-pressed="false"
+          >
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-eyebrow"><p>LISBOA, PORTUGAL</p><p>PROJETOS / 2026</p></div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h1 id="hero-title"><span>André</span><span class="name-last">Monteiro<span class="name-period">.</span></span></h1>
+              <p class="hero-role">Engenheiro de Dados <span>@ Ask-to-Print</span></p>
+              <p class="hero-lede">Escrevo o software que liga fornecedores, encomendas e produção. Às vezes é uma integração em Python. Outras vezes, torna-se numa aplicação que os parceiros usam todos os dias.</p>
+              <div class="hero-actions">
+                <a class="btn btn--primary" href="#work">Ver o que estou a construir <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">Descarregar CV <span aria-hidden="true">↓</span></a>
+              </div>
+              <p class="hero-postscript"><span aria-hidden="true">↳</span> Da primeira especificação ao instalador Windows.</p>
+            </div>
+            <aside class="notebook" aria-labelledby="notebook-title">
+              <div class="notebook-tab" aria-hidden="true">AM / 2026</div>
+              <div class="notebook-heading"><h2 id="notebook-title">Caderno de projetos</h2><span>01 — 03</span></div>
+              <p class="notebook-intro">Três projetos. Algumas decisões pelo meio.</p>
+              <div class="notebook-pages">
+                <details class="build-note" name="build-notes" open>
+                  <summary><span class="note-number">01</span><span>A aplicação dos parceiros</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+                  <div class="note-content">
+                    <p class="note-question">Quanto deve saber uma aplicação de desktop?</p>
+                    <p class="note-answer">O mínimo possível sobre os sistemas por trás dela. A aplicação comunica com uma API de ligação; encomendas, expedição e armazenamento ficam do outro lado.</p>
+                    <div class="note-route" aria-label="Aplicação de desktop, seguida da API de ligação e dos sistemas de encomendas e expedição"><span>Desktop</span><span aria-hidden="true">→</span><strong>API de ligação</strong><span aria-hidden="true">→</span><span>Encomendas</span></div>
+                    <dl class="note-evidence"><div><dt>14</dt><dd>versões</dd></div><div><dt>300+</dt><dd>testes</dd></div><div><dt>0</dt><dd>segredos no cliente</dd></div></dl>
+                    <a class="note-link" href="#partner-platform">Ver o projeto <span aria-hidden="true">↗</span></a>
+                  </div>
+                </details>
+                <details class="build-note" name="build-notes">
+                  <summary><span class="note-number">02</span><span>Dez fornecedores diferentes</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+                  <div class="note-content">
+                    <p class="note-question">E quando não há API?</p>
+                    <p class="note-answer">Usar o navegador. REST quando existe, Selenium quando não existe. Em ambos os casos, registar a execução e guardar o resultado no histórico da encomenda.</p>
+                    <div class="note-comparison"><p><span>Com API</span><strong>REST</strong></p><p><span>Sem API</span><strong>Selenium</strong></p><p><span>Nos dois casos</span><strong>Histórico da encomenda</strong></p></div>
+                    <a class="note-link" href="#supplier-integrations">Ver o projeto <span aria-hidden="true">↗</span></a>
+                  </div>
+                </details>
+                <details class="build-note" name="build-notes">
+                  <summary><span class="note-number">03</span><span>Pôr a API à prova</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+                  <div class="note-content">
+                    <p class="note-question">O que acontece quando dois pedidos chegam ao mesmo tempo?</p>
+                    <p class="note-answer">É um dos cenários dos testes da API de expedição, a par de dados gerados automaticamente, verificações de limpeza e um perfil de carga apenas de leitura.</p>
+                    <ul class="note-checks"><li>Hypothesis · dados gerados</li><li>pytest · concorrência e limpeza</li><li>Locust · testes de carga</li></ul>
+                    <a class="note-link" href="#shipping-tests">Ver o projeto <span aria-hidden="true">↗</span></a>
+                  </div>
+                </details>
+              </div>
+              <p class="notebook-footer">Por dentro do trabalho. Abre uma das notas.</p>
+            </aside>
+          </div>
+          <div class="hero-bottom"><span>PYTHON / SQL / SOFTWARE</span><a href="#about">Um pouco sobre mim <span aria-hidden="true">↓</span></a><a href="https://github.com/AndreFBM" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── ABOUT ───────────────────────── -->
+      <section class="section about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <div data-reveal><p class="tag-label">01 / UM POUCO DE CONTEXTO</p><h2 class="display" id="about-title">
+            O meu trabalho cresceu<br />para lá da <em>folha de cálculo.</em>
+          </h2></div>
+          <div class="about-copy" data-reveal style="--d: 0.12s">
+            <p>
+              Sou <strong>engenheiro de dados na Ask-to-Print</strong>, uma empresa de impressão online onde cada encomenda passa por uma rede de fornecedores e parceiros de produção. O meu trabalho é pôr essa rede a funcionar com dados: integrações, processos de tratamento de dados, APIs internas e as ferramentas que os parceiros usam todos os dias.
+            </p>
+            <p>
+              Este ano, o trabalho evoluiu de scripts para produtos: uma aplicação de desktop, uma API interna e conjuntos de testes que põem tudo à prova. O foco continua a ser o processo completo:
+              <strong>como entram os dados, como são validados e se o resultado está realmente certo.</strong>
+            </p>
+          </div>
+        </div>
+
+        <ul class="wrap stats" aria-label="Em números">
+          <li class="stat" data-reveal>
+            <span class="stat-num"><span data-counter="10">10</span><span class="plus">+</span></span>
+            <p>integrações com fornecedores, através de APIs e automatização do navegador</p>
+          </li>
+          <li class="stat" data-reveal style="--d: 0.08s">
+            <span class="stat-num"><span data-counter="300">300</span><span class="plus">+</span></span>
+            <p>testes automatizados que protegem a aplicação de expedição dos parceiros</p>
+          </li>
+          <li class="stat" data-reveal style="--d: 0.16s">
+            <span class="stat-num"><span data-counter="20">20</span><span class="plus">+</span></span>
+            <p>processos ETL desenvolvidos e mantidos em SQL Server</p>
+          </li>
+          <li class="stat" data-reveal style="--d: 0.24s">
+            <span class="stat-num"><span data-counter="15">15</span><span class="plus">+</span></span>
+            <p>integrações de dados com parceiros, acompanhadas de ponta a ponta</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ───────────────────────── WORK ───────────────────────── -->
+      <section class="section work" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <header class="sec-head" data-reveal>
+            <p class="tag-label">02 / PROJETOS EM DESTAQUE</p>
+            <h2 class="display" id="work-title">O que tenho <em>construído.</em></h2>
+            <p class="sec-sub">
+              A maioria destes projetos está em repositórios privados da empresa. Aqui mostro o que faz cada um e como foi construído.
+            </p>
+          </header>
+
+          <div class="bento">
+            <article class="card card--feature" id="partner-platform" data-reveal>
+              <div class="card-top">
+                <span class="chip">PROJETO EM DESTAQUE · 01</span>
+                <span>v0.1.13 · Windows</span>
+              </div>
+              <h3 class="feature-title">Plataforma de Expedição para Parceiros</h3>
+              <p>
+                Uma aplicação de desktop que permite aos parceiros de produção consultar o trabalho pendente, imprimir etiquetas de envio e exportar o manifesto diário da transportadora. Apoiada por uma API de ligação e um painel de administração interno. Desenvolvida a partir de uma especificação, com cada decisão técnica documentada.
+              </p>
+              <div
+                class="arch"
+                role="img"
+                aria-label="Arquitetura: a aplicação comunica apenas com a API de ligação, por HTTPS e com um token; esta API acede às encomendas, à API de expedição e ao armazenamento."
+              >
+                <span class="node">Aplicação</span>
+                <span class="wire"><i>HTTPS · JWT</i></span>
+                <span class="node node--core">API de ligação</span>
+                <span class="wire"></span>
+                <span class="node-stack">
+                  <span class="node">Encomendas</span>
+                  <span class="node">API de envios</span>
+                  <span class="node">S3</span>
+                </span>
+              </div>
+              <ul class="facts">
+                <li><b>300+</b> testes</li>
+                <li><b>100%</b> cobertura do núcleo</li>
+                <li><b>0</b> segredos no cliente</li>
+                <li><b>PT/EN</b> claro e escuro</li>
+              </ul>
+              <div class="train" role="img" aria-label="Catorze versões até agora, da v0.1.0 à v0.1.13">
+                <span class="train-label">v0.1.0</span>
+                <span class="train-track" aria-hidden="true">
+                  <i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i><i style="--n: 6"></i><i style="--n: 7"></i><i style="--n: 8"></i><i style="--n: 9"></i><i style="--n: 10"></i><i style="--n: 11"></i><i style="--n: 12"></i><i style="--n: 13"></i>
+                </span>
+                <span>v0.1.13</span>
+              </div>
+              <ul class="tags">
+                <li>PySide6</li><li>FastAPI</li><li>Nuitka</li><li>OpenAPI</li><li>pytest</li><li>SQL Server</li>
+              </ul>
+            </article>
+
+            <article class="card card--butter" id="supplier-integrations" data-reveal style="--d: 0.08s">
+              <span class="project-index">02 / AUTOMATIZAÇÃO</span><h3 class="card-big">Integrações com<br /><em>fornecedores.</em></h3>
+              <p>
+                Encomendas, stock e preços: APIs REST quando os fornecedores as disponibilizam; compras automatizadas com Selenium quando não existem. Cada execução fica registada no histórico da encomenda.
+              </p>
+              <ul class="tags"><li>Python</li><li>Selenium</li><li>REST</li><li>T-SQL</li></ul>
+            </article>
+
+            <article class="card" data-reveal style="--d: 0.16s">
+              <span class="project-index">03 / BACKEND</span>
+              <h3>API da plataforma interna</h3>
+              <p>
+                Serviço FastAPI para ficheiros de encomendas em S3, fichas de produção em PDF, arquivos ZIP e webhooks de parceiros. Chaves de API com permissões delimitadas; funciona como serviço Windows, com renovação automática de TLS.
+              </p>
+              <ul class="tags"><li>FastAPI</li><li>WeasyPrint</li><li>AWS S3</li><li>pyodbc</li></ul>
+            </article>
+
+            <article class="card" id="shipping-tests" data-reveal>
+              <span class="project-index">04 / QUALIDADE</span>
+              <h3>Testes da API de expedição</h3>
+              <p>
+                Um conjunto de testes pytest que põe à prova uma API GraphQL de expedição: dados gerados com Hypothesis, condições de corrida, verificação de limpeza e um perfil de carga Locust apenas de leitura.
+              </p>
+              <ul class="tags"><li>pytest</li><li>Hypothesis</li><li>GraphQL</li><li>Locust</li><li>Postman</li></ul>
+            </article>
+
+            <article class="card" data-reveal style="--d: 0.08s">
+              <span class="project-index">05 / OPERAÇÕES</span>
+              <h3>Motor inteligente de preços</h3>
+              <p>
+                Obtém preços da API da loja, escolhe a quantidade predefinida de cada produto com base em regras de preço unitário e publica os preços iniciais e a ordenação. Interfaces em Excel e VBA com histórico completo de alterações.
+              </p>
+              <ul class="tags"><li>Python</li><li>T-SQL</li><li>VBA</li></ul>
+            </article>
+
+            <article class="card" data-reveal style="--d: 0.16s">
+              <span class="project-index">06 / WEB</span>
+              <h3>Qualidade e SEO da loja online</h3>
+              <p>
+                JSON-LD de produtos gerado em T-SQL, feeds do Google Merchant sincronizados a partir de SQL e um rastreador Playwright que percorre o mapa do site à procura de erros de consola e pedidos falhados.
+              </p>
+              <ul class="tags"><li>Playwright</li><li>JSON-LD</li><li>Google APIs</li><li>Node.js</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── APPROACH ───────────────────────── -->
+      <section class="section approach" id="approach" aria-labelledby="approach-title">
+        <div class="wrap">
+          <header class="sec-head sec-head--split" data-reveal>
+            <div>
+              <p class="tag-label">03 / A ABORDAGEM</p>
+              <h2 class="display" id="approach-title">As decisões<br /><em>por trás do código.</em></h2>
+            </div>
+            <p>
+              Os projetos maiores começam por uma especificação escrita, e cada escolha técnica fica documentada. O objetivo é lançar versões sem surpresas.
+            </p>
+          </header>
+
+          <div class="approach-grid">
+            <ol class="loop">
+              <li class="step" data-reveal>
+                <span class="step-n">01</span>
+                <h3>Definir a especificação</h3>
+                <p>
+                  Contexto, tecnologias e requisitos essenciais, tudo escrito primeiro. A especificação da aplicação para parceiros já tinha 21 kB antes de existir uma única linha de código.
+                </p>
+              </li>
+              <li class="step" data-reveal style="--d: 0.08s">
+                <span class="step-n">02</span>
+                <h3>Entregar por etapas</h3>
+                <p>
+                  Pequenos incrementos, com versões identificadas e ferramentas atuais, recorrendo à IA quando é útil: da v0.1.0 à v0.1.13 até agora.
+                </p>
+              </li>
+              <li class="step" data-reveal style="--d: 0.16s">
+                <span class="step-n">03</span>
+                <h3>Registar as decisões</h3>
+                <p>
+                  Cada escolha técnica fica num registo de decisões. Se não a consigo explicar, não avança.
+                </p>
+              </li>
+              <li class="step" data-reveal style="--d: 0.24s">
+                <span class="step-n">04</span>
+                <h3>Verificar</h3>
+                <p>
+                  Cada versão passa por testes, verificação rigorosa de tipos, análise estática, validação do contrato da API e capturas de ecrã nos modos claro e escuro.
+                </p>
+              </li>
+            </ol>
+
+            <aside class="doc" data-reveal style="--d: 0.2s" aria-label="Excerto de um registo de decisões">
+              <div class="doc-bar"><span>DECISIONS.md</span><span>excerto</span></div>
+              <div class="doc-body">
+                <p class="h">## v0.1.6 — Permissões de caixas por parceiro</p>
+                <p class="li">Uma única opção <code>can_edit_boxes</code> controla a quantidade, o peso e as dimensões. Apenas para administradores, com todas as alterações auditadas.</p>
+                <p class="li">O servidor volta a validar todas as caixas numa operação atómica antes de criar a expedição, incluindo pedidos de clientes antigos ou alterados.</p>
+                <p class="li">Os clientes com acesso limitado ocultam a edição e nunca enviam valores alterados localmente.</p>
+                <p class="li">Uma recusa de permissão remove apenas a operação local rejeitada e volta a carregar a lista.</p>
+                <p class="doc-ok">
+                  <b>Validação</b> 307 testes aprovados · ruff · mypy · OpenAPI ✓ · cobertura do núcleo a 100% · capturas de ecrã Qt nos modos claro e escuro
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── EXPERIENCE ───────────────────────── -->
+      <section class="section exp" id="experience" aria-labelledby="exp-title">
+        <div class="wrap exp-grid">
+          <header class="sec-head sticky" data-reveal>
+            <p class="tag-label">04 / O PERCURSO</p>
+            <h2 class="display" id="exp-title">Como <em>cheguei aqui.</em></h2>
+            <p class="sec-sub">
+              Relatórios na Fujitsu, campanhas na G2 Esports, ETL na BIZAY. Hoje, desenvolvo as integrações e o software interno da Ask-to-Print.
+            </p>
+          </header>
+
+          <ol class="gitlog">
+            <li class="commit commit--head" data-reveal>
+              <span class="commit-dot" aria-hidden="true"></span>
+              <p class="commit-meta">
+                <code class="hash">a9c41f0</code>
+                <span class="ref ref--head">HEAD → main</span>
+                <span>Dez 2024 — presente · Lisboa, híbrido</span>
+              </p>
+              <h3>Engenheiro de Dados <span>@ Ask-to-Print</span></h3>
+              <ul>
+                <li>Responsável pela execução técnica de ponta a ponta: integrações, automatização, ferramentas internas e alterações ao site.</li>
+                <li>Desenvolvi uma plataforma de expedição para parceiros — aplicação de desktop, API de ligação e painel de administração — desde a especificação até ao instalador Windows.</li>
+                <li>Automatizei encomendas e fluxos de stock e preços com mais de 10 fornecedores, através de APIs REST e automatização do navegador.</li>
+                <li>Mantenho um serviço FastAPI interno para ficheiros de encomendas, fichas de produção em PDF e webhooks de parceiros.</li>
+                <li>Defino regras de preços e de operação em mais de 5 sistemas, com histórico de auditoria e seleção de preços obtidos por API.</li>
+                <li>Coordeno o desenvolvimento do site com programadores externos, desde os requisitos até à verificação de qualidade antes de cada lançamento.</li>
+              </ul>
+            </li>
+            <li class="commit" data-reveal>
+              <span class="commit-dot" aria-hidden="true"></span>
+              <p class="commit-meta">
+                <code class="hash">7e2d0b3</code>
+                <span>Out 2022 — Nov 2024 · Portugal, remoto</span>
+              </p>
+              <h3>Analista de Dados <span>@ BIZAY</span></h3>
+              <ul>
+                <li>Desenvolvi e mantive mais de 20 processos ETL para SQL Server, com regras de validação e verificações de qualidade dos dados.</li>
+                <li>Melhorei o desempenho do SQL Server através da otimização de consultas e do aperfeiçoamento dos modelos de dados.</li>
+                <li>Desenvolvi automatizações em Python para APIs, FTP, extração de dados da web e atualizações operacionais.</li>
+                <li>Liderei integrações técnicas de dados com mais de 15 parceiros.</li>
+              </ul>
+            </li>
+            <li class="commit" data-reveal>
+              <span class="commit-dot" aria-hidden="true"></span>
+              <p class="commit-meta">
+                <code class="hash">3f81c6a</code>
+                <span>2020 — 2022 · Remoto</span>
+              </p>
+              <h3>Especialista em Redes Sociais <span>@ G2 Esports</span></h3>
+              <p class="msg">
+                Campanhas pagas nas redes sociais e análise de resultados para os mercados turco e brasileiro, com relatórios de desempenho para as equipas envolvidas.
+              </p>
+            </li>
+            <li class="commit" data-reveal>
+              <span class="commit-dot" aria-hidden="true"></span>
+              <p class="commit-meta">
+                <code class="hash">c05e9d2</code>
+                <span>2018 — 2020 · Lisboa</span>
+              </p>
+              <h3>Analista de Dados Júnior <span>@ Fujitsu</span></h3>
+              <p class="msg">Relatórios em Power BI e MySQL sobre incidentes, alertas, cumprimento de SLA e tendências de escalamento.</p>
+            </li>
+            <li class="commit commit--root" data-reveal>
+              <span class="commit-dot" aria-hidden="true"></span>
+              <p class="commit-meta">
+                <code class="hash">0b7f3e1</code>
+                <span class="ref ref--tag">tag: msc</span>
+                <span>2013 — 2019 · Lisboa</span>
+              </p>
+              <h3>Mestrado e Licenciatura em Engenharia Informática e de Computadores <span>@ Instituto Superior Técnico</span></h3>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── STACK ───────────────────────── -->
+      <section class="section stack" id="stack" aria-labelledby="stack-title">
+        <div class="wrap">
+          <header class="sec-head" data-reveal>
+            <p class="tag-label">05 / AS FERRAMENTAS</p>
+            <h2 class="display" id="stack-title">Na minha <em>bancada de trabalho.</em></h2>
+          </header>
+          <div class="stack-grid">
+            <div class="stack-group" data-reveal>
+              <h3># linguagens</h3>
+              <ul class="pills"><li>Python</li><li>T-SQL</li><li>JavaScript</li><li>VBA</li><li>HTML/CSS</li></ul>
+            </div>
+            <div class="stack-group" data-reveal style="--d: 0.06s">
+              <h3># apis e backend</h3>
+              <ul class="pills"><li>FastAPI</li><li>Pydantic</li><li>httpx</li><li>REST</li><li>GraphQL</li><li>Webhooks</li></ul>
+            </div>
+            <div class="stack-group stack-group--hl" data-reveal style="--d: 0.12s">
+              <h3># dados</h3>
+              <ul class="pills"><li>SQL Server</li><li>MariaDB</li><li>SSIS</li><li>ETL</li><li>Power BI</li></ul>
+            </div>
+            <div class="stack-group" data-reveal style="--d: 0.18s">
+              <h3># método de trabalho</h3>
+              <ul class="pills"><li>Especificação primeiro</li><li>Registo de decisões</li><li>Revisão de código</li><li>Desenvolvimento com IA</li></ul>
+            </div>
+            <div class="stack-group" data-reveal>
+              <h3># automatização</h3>
+              <ul class="pills"><li>Selenium</li><li>Playwright</li><li>UiPath</li><li>FTP</li><li>Serviços Windows</li></ul>
+            </div>
+            <div class="stack-group" data-reveal style="--d: 0.06s">
+              <h3># qualidade</h3>
+              <ul class="pills"><li>pytest</li><li>Hypothesis</li><li>mypy</li><li>ruff</li><li>Postman</li><li>Locust</li></ul>
+            </div>
+            <div class="stack-group" data-reveal style="--d: 0.12s">
+              <h3># desktop e documentos</h3>
+              <ul class="pills"><li>PySide6</li><li>Nuitka</li><li>Inno Setup</li><li>WeasyPrint</li><li>ReportLab</li></ul>
+            </div>
+            <div class="stack-group" data-reveal style="--d: 0.18s">
+              <h3># cloud e operações</h3>
+              <ul class="pills"><li>AWS S3</li><li>IIS</li><li>TLS / ACME</li><li>Git</li><li>Google APIs</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── CONTACT ───────────────────────── -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <p class="contact-label">06 / VAMOS CONVERSAR</p>
+          <h2 class="contact-title" id="contact-title" data-reveal>
+            O que estás<br /><em>a construir?</em>
+          </h2>
+          <div class="contact-intro"><p>Conta-me.<br />Podes falar comigo por aqui.</p><span aria-hidden="true">↙</span></div>
+          <button class="email-big" type="button" data-copy="andrefbmonteiro@gmail.com">
+            <span class="email-addr">andrefbmonteiro@gmail.com</span>
+            <span class="email-hint" data-copy-label>clica para copiar</span>
+          </button>
+          <div class="contact-cards">
+            <a class="ccard" href="mailto:andrefbmonteiro@gmail.com">
+              <span>email</span><strong>Diz olá <i aria-hidden="true">↗</i></strong>
+            </a>
+            <a class="ccard" href="https://www.linkedin.com/in/andrefbmonteiro" target="_blank" rel="noopener noreferrer">
+              <span>linkedin</span><strong>andrefbmonteiro <i aria-hidden="true">↗</i></strong>
+            </a>
+            <a class="ccard" href="https://github.com/AndreFBM" target="_blank" rel="noopener noreferrer">
+              <span>github</span><strong>AndreFBM <i aria-hidden="true">↗</i></strong>
+            </a>
+            <a class="ccard" href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">
+              <span>cv · pdf</span><strong>Descarregar <i aria-hidden="true">↓</i></strong>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <p>© <span data-year>2026</span> André Monteiro · Lisboa</p>
+        <p>Português (nativo) · Inglês (domínio profissional)</p>
+        <p>Usa <kbd data-kbd>Ctrl K</kbd> para navegar pelo site</p>
+      </div>
+      <div class="wrap footer-signoff"><a href="#top" aria-label="Voltar ao início">André Monteiro<span aria-hidden="true">↗</span></a><p>André Monteiro<br />Lisboa, Portugal</p></div>
+    </footer>
+
+    <dialog class="palette" data-palette aria-label="Menu de comandos">
+      <div class="palette-head">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          data-palette-input
+          placeholder="Ir para uma secção ou executar um comando…"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="palette-list"
+          aria-autocomplete="list"
+          aria-label="Pesquisar comandos"
+        />
+        <kbd>esc</kbd>
+      </div>
+      <ul class="palette-list" id="palette-list" role="listbox" data-palette-list></ul>
+      <button class="palette-close" type="button" data-palette-close aria-label="Fechar menu de comandos">Fechar ×</button>
+      <p class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>↵</kbd> executar</span>
+        <span>experimenta «chuva»</span>
+      </p>
+    </dialog>
+  </body>
+</html>
