@@ -47,6 +47,7 @@ result = result.replace('property="og:locale:alternate" content="pt_PT"', 'prope
 result = result.replace('property="og:url" content="https://andrefbm.github.io"', 'property="og:url" content="https://andrefbm.github.io/pt.html"')
 result = result.replace('content="https://andrefbm.github.io/assets/og-card.png"', 'content="https://andrefbm.github.io/assets/og-card-pt.png"')
 result = result.replace('rel="canonical" href="https://andrefbm.github.io/"', 'rel="canonical" href="https://andrefbm.github.io/pt.html"')
+result = result.replace('href="assets/Andre_Monteiro_CV.pdf"', 'href="assets/Andre_Monteiro_CV_PT.pdf"')
 (ROOT / 'pt.html').write_text(result, encoding='utf-8')
 unused = sorted(set(translations) - used)
 if unused:

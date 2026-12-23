@@ -53,14 +53,22 @@
   const t = (text) => locale === 'pt-PT' ? (portuguese[text] || text) : text;
   window.siteLanguage = Object.freeze({ locale, t });
 
+  // The last section that starts above the middle of the screen; empty at the top.
+  const visibleSection = () => {
+    const started = [...document.querySelectorAll('main > section[id]')]
+      .filter((section) => section.getBoundingClientRect().top <= window.innerHeight / 2);
+    const id = started.at(-1)?.id;
+    return id && id !== 'top' ? id : '';
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-language]').forEach((link) => {
       if (link.dataset.language === locale) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
       link.addEventListener('click', () => {
         try { localStorage.setItem('am-language', link.dataset.language); } catch { /* storage unavailable */ }
-        // Keep the same section when switching to the other static page.
-        if (!is404) link.hash = location.hash;
+        // Keep the visible section when switching to the other static page.
+        if (!is404) link.hash = visibleSection();
       });
     });
     if (!is404) return;

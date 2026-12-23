@@ -5,7 +5,7 @@ const root = document.documentElement;
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
 const EMAIL = 'andrefbmonteiro@gmail.com';
-const CV_URL = 'assets/Andre_Monteiro_CV.pdf';
+const CV_URL = window.siteLanguage?.locale === 'pt-PT' ? 'assets/Andre_Monteiro_CV_PT.pdf' : 'assets/Andre_Monteiro_CV.pdf';
 const t = window.siteLanguage?.t || ((text) => text);
 
 const store = {

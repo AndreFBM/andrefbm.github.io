@@ -30,7 +30,8 @@ print styles and the Ctrl/⌘ K command palette are included.
 - `styles.css` — colours, typography, layouts and responsive states
 - `script.js` — project notes, navigation, theme, counters, email copy and command palette
 - `404.html` — standalone not-found page
-- `assets/Andre_Monteiro_CV.pdf` — downloadable CV
+- `sitemap.xml`, `robots.txt` — both language pages, for search engines
+- `assets/Andre_Monteiro_CV.pdf`, `assets/Andre_Monteiro_CV_PT.pdf` — downloadable CV in each language
 - `assets/og-card.png` — social preview (1200 × 630)
 - `assets/og-card-pt.png` — Portuguese social preview (1200 × 630)
 - `assets/favicon.svg` — site icon
@@ -56,7 +57,7 @@ The Portuguese version uses European Portuguese (`pt-PT`).
 With JavaScript, the choice is remembered in `am-language`, the root landing page
 honours that preference and switching keeps the current section. The 404 page,
 command palette, theme labels and copy feedback also use the selected language.
-The existing downloadable CV PDF is the same in both versions.
+Each page links to the CV PDF in its own language.
 
 After updating English content, update the matching entries in
 `locales/pt-PT.json` and run `python tools/build_locales.py`. This script uses only
