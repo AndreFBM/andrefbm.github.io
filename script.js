@@ -73,45 +73,6 @@ if (navLinks.length && 'IntersectionObserver' in window) {
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) navIO.observe(s); });
 }
 
-// ─── Scroll reveal ──────────────────────────────────────────────
-const revealEls = document.querySelectorAll('[data-reveal]');
-if ('IntersectionObserver' in window) {
-  const ro = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        ro.unobserve(e.target);
-      }
-    }
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  revealEls.forEach((el) => ro.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('is-visible'));
-}
-
-// ─── Counters ───────────────────────────────────────────────────
-const counters = document.querySelectorAll('[data-counter]');
-if (counters.length && !reduced && 'IntersectionObserver' in window) {
-  const co = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      const el = e.target;
-      const target = parseInt(el.dataset.counter, 10);
-      const t0 = performance.now();
-      const dur = 1400;
-      const tick = (now) => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.textContent = String(Math.round((1 - (1 - p) ** 4) * target));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      el.textContent = '0';
-      requestAnimationFrame(tick);
-      co.unobserve(el);
-    }
-  }, { threshold: 0.6 });
-  counters.forEach((el) => co.observe(el));
-}
-
 // ─── Copy email ─────────────────────────────────────────────────
 const copyEmail = async (labelEl) => {
   let ok = false;
@@ -189,10 +150,10 @@ const goTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: red
 const openUrl = (url) => window.open(url, '_blank', 'noopener');
 
 const actions = [
-  { label: 'Selected work', icon: '◆', hint: 'section', keys: 'projects portfolio', run: () => goTo('work') },
+  { label: 'Projects', icon: '◆', hint: 'section', keys: 'work portfolio', run: () => goTo('work') },
   { label: 'How I work', icon: '✦', hint: 'section', keys: 'approach process spec', run: () => goTo('approach') },
   { label: 'Experience', icon: '⎇', hint: 'section', keys: 'career git log jobs', run: () => goTo('experience') },
-  { label: 'Stack', icon: '≡', hint: 'section', keys: 'skills tools', run: () => goTo('stack') },
+  { label: 'Tools', icon: '≡', hint: 'section', keys: 'skills stack', run: () => goTo('stack') },
   { label: 'Contact', icon: '@', hint: 'section', keys: 'hire talk', run: () => goTo('contact') },
   { label: 'Copy email address', icon: '⧉', hint: EMAIL, keys: 'mail clipboard', run: () => copyEmail() },
   { label: 'Download CV', icon: '↓', hint: 'pdf', keys: 'resume curriculum', run: () => openUrl(CV_URL) },

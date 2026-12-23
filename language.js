@@ -31,10 +31,10 @@
     'click to copy': 'clica para copiar',
     'Email copied to clipboard': 'Endereço de email copiado',
     'Rain skipped: reduced motion is on': 'Animação desativada: a redução de movimento está ativa',
-    'Selected work': 'Projetos em destaque',
+    'Projects': 'Projetos',
     'How I work': 'Como trabalho',
     'Experience': 'Experiência',
-    'Stack': 'Tecnologias',
+    'Tools': 'Ferramentas',
     'Contact': 'Contactos',
     'Copy email address': 'Copiar endereço de email',
     'Download CV': 'Descarregar CV',
@@ -76,10 +76,9 @@
     document.querySelector('.language-switch')?.setAttribute('aria-label', t('Language'));
     if (locale === 'pt-PT') {
       document.title = 'Página não encontrada — André Monteiro';
-      document.querySelector('.label').textContent = 'ANDRÉ MONTEIRO / 404';
-      document.querySelector('h2').innerHTML = 'Esta página <em>não existe.</em>';
+      document.querySelector('h2').textContent = 'Esta página não existe.';
       document.querySelector('.copy').textContent = 'A ligação pode estar desatualizada. Na página inicial encontras os meus projetos e contactos.';
-      document.querySelector('[data-home]').innerHTML = 'Voltar ao início <span aria-hidden="true">↗</span>';
+      document.querySelector('[data-home]').textContent = 'Voltar ao início';
       document.querySelector('[data-home]').href = '/pt.html';
     }
   });

@@ -5,10 +5,11 @@ Plain HTML, CSS and JavaScript. No build step or runtime dependencies.
 
 ## Design
 
-A personal portfolio led by André's name and an interactive project notebook.
+A personal portfolio led by André's name, role and an interactive project notebook.
 The opening notes explain real decisions from the partner app, supplier
-integrations and shipping API tests. Manrope and Instrument Serif provide the
-typographic contrast; there is no decorative hero illustration.
+integrations and shipping API tests. Manrope carries the text; Instrument Serif is
+kept for the surname, the notebook title and figures. Text never goes below 13px,
+touch targets are at least 44px on phones, and ↗ marks external links only.
 
 | Colour | Hex | Role |
 | --- | --- | --- |
@@ -28,7 +29,7 @@ print styles and the Ctrl/⌘ K command palette are included.
 - `tools/build_locales.py` — regenerate `pt.html` after editing English content
 - `language.js` — language preference and translated interaction messages
 - `styles.css` — colours, typography, layouts and responsive states
-- `script.js` — project notes, navigation, theme, counters, email copy and command palette
+- `script.js` — project notes, navigation, theme, email copy and command palette
 - `404.html` — standalone not-found page
 - `sitemap.xml`, `robots.txt` — both language pages, for search engines
 - `assets/Andre_Monteiro_CV.pdf`, `assets/Andre_Monteiro_CV_PT.pdf` — downloadable CV in each language

@@ -85,11 +85,11 @@
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-menu-toggle>Menu <span aria-hidden="true">+</span></button>
         <div class="nav-links" id="navigation">
-          <a href="#work" data-nav>Work</a>
+          <a href="#work" data-nav>Projects</a>
           <a href="#approach" data-nav>Approach</a>
           <a href="#experience" data-nav>Experience</a>
-          <a href="#stack" data-nav>Stack</a>
-          <a href="#contact" data-nav>Let’s talk <span aria-hidden="true">↗</span></a>
+          <a href="#stack" data-nav>Tools</a>
+          <a href="#contact" data-nav>Contact</a>
         </div>
         <div class="nav-tools">
           <div class="language-switch" role="group" aria-label="Language">
@@ -122,72 +122,56 @@
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="wrap">
-          <div class="hero-eyebrow"><p>LISBON, PORTUGAL</p><p>SELECTED WORK</p></div>
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <h1 id="hero-title"><span>André</span><span class="name-last">Monteiro<span class="name-period">.</span></span></h1>
-              <p class="hero-role">Data Engineer <span>@ Ask-to-Print</span></p>
-              <p class="hero-lede">I write the software that connects suppliers, orders and production. Sometimes it’s a Python integration. Sometimes it becomes an app that partners use every day.</p>
-              <div class="hero-actions">
-                <a class="btn btn--primary" href="#work">See what I’m building <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>
-              </div>
-              <p class="hero-postscript"><span aria-hidden="true">↳</span> From the first spec to the Windows installer.</p>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title"><span>André</span><span class="name-last">Monteiro<span class="name-period">.</span></span></h1>
+            <p class="hero-role">Data Engineer at Ask-to-Print, Lisbon</p>
+            <p class="hero-lede">I write the software that connects suppliers, orders and production, mostly in Python and SQL. More than ten production partners use one of my apps every day.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#work">See projects</a>
+              <a class="text-link" href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
             </div>
-            <aside class="notebook" aria-labelledby="notebook-title">
-              <div class="notebook-tab" aria-hidden="true">AM</div>
-              <div class="notebook-heading"><h2 id="notebook-title">Build notes</h2><span>01 — 03</span></div>
-              <p class="notebook-intro">Three projects. A few decisions behind them.</p>
-              <div class="notebook-pages">
-                <details class="build-note" name="build-notes" open>
-                  <summary><span class="note-number">01</span><span>The partner app</span><span class="note-toggle" aria-hidden="true">+</span></summary>
-                  <div class="note-content">
-                    <p class="note-question">How much should a desktop app know?</p>
-                    <p class="note-answer">As little as possible about the systems behind it. The app talks to a gateway API; orders, shipping and storage stay on the other side.</p>
-                    <div class="note-route" aria-label="Desktop app, then gateway API, then orders and shipping"><span>Desktop</span><span aria-hidden="true">→</span><strong>Gateway API</strong><span aria-hidden="true">→</span><span>Orders</span></div>
-                    <dl class="note-evidence"><div><dt>14</dt><dd>releases</dd></div><div><dt>300+</dt><dd>tests</dd></div><div><dt>0</dt><dd>client secrets</dd></div></dl>
-                    <a class="note-link" href="#partner-platform">Open the project <span aria-hidden="true">↗</span></a>
-                  </div>
-                </details>
-                <details class="build-note" name="build-notes">
-                  <summary><span class="note-number">02</span><span>Ten different suppliers</span><span class="note-toggle" aria-hidden="true">+</span></summary>
-                  <div class="note-content">
-                    <p class="note-question">And when there’s no API?</p>
-                    <p class="note-answer">Use the browser. REST where it exists, Selenium where it doesn’t. Either way, log the run and write the result back to the order.</p>
-                    <div class="note-comparison"><p><span>With an API</span><strong>REST</strong></p><p><span>Without an API</span><strong>Selenium</strong></p><p><span>In both cases</span><strong>Order history</strong></p></div>
-                    <a class="note-link" href="#supplier-integrations">Open the project <span aria-hidden="true">↗</span></a>
-                  </div>
-                </details>
-                <details class="build-note" name="build-notes">
-                  <summary><span class="note-number">03</span><span>Trying to break the API</span><span class="note-toggle" aria-hidden="true">+</span></summary>
-                  <div class="note-content">
-                    <p class="note-question">What happens when two requests race?</p>
-                    <p class="note-answer">That’s one of the cases in the shipping API test suite, alongside generated inputs, cleanup checks and a read-only load profile.</p>
-                    <ul class="note-checks"><li>Hypothesis · generated inputs</li><li>pytest · concurrency &amp; cleanup</li><li>Locust · load testing</li></ul>
-                    <a class="note-link" href="#shipping-tests">Open the project <span aria-hidden="true">↗</span></a>
-                  </div>
-                </details>
-              </div>
-              <p class="notebook-footer">A look inside the work. Pick a note above.</p>
-            </aside>
           </div>
-          <div class="hero-bottom"><span>PYTHON / SQL / SOFTWARE</span><a href="#about">A little about me <span aria-hidden="true">↓</span></a><a href="https://github.com/AndreFBM" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+          <aside class="notebook" aria-labelledby="notebook-title">
+            <h2 id="notebook-title">Build notes</h2>
+            <details class="build-note" name="build-notes" open>
+              <summary><span>The partner app</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+              <div class="note-content">
+                <p class="note-question">How much should a desktop app know?</p>
+                <p>As little as possible about the systems behind it. The app talks to a gateway API; orders, shipping and storage stay on the other side.</p>
+                <div class="note-route" role="img" aria-label="Desktop app, then gateway API, then orders and shipping"><span>Desktop</span><i></i><strong>Gateway API</strong><i></i><span>Orders</span></div>
+                <a class="note-link" href="#partner-platform">See the platform</a>
+              </div>
+            </details>
+            <details class="build-note" name="build-notes">
+              <summary><span>More than ten suppliers</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+              <div class="note-content">
+                <p class="note-question">And when there’s no API?</p>
+                <p>Use the browser. REST where it exists, Selenium where it doesn’t. Either way, log the run and write the result back to the order.</p>
+                <a class="note-link" href="#supplier-integrations">See the integrations</a>
+              </div>
+            </details>
+            <details class="build-note" name="build-notes">
+              <summary><span>Trying to break the API</span><span class="note-toggle" aria-hidden="true">+</span></summary>
+              <div class="note-content">
+                <p class="note-question">What happens when two requests race?</p>
+                <p>That’s one of the cases in the shipping API test suite, alongside generated inputs, cleanup checks and a read-only load profile.</p>
+                <a class="note-link" href="#shipping-tests">See the tests</a>
+              </div>
+            </details>
+          </aside>
         </div>
       </section>
 
       <!-- ───────────────────────── ABOUT ───────────────────────── -->
       <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div data-reveal><p class="tag-label">01 / A LITTLE CONTEXT</p><h2 class="display" id="about-title">
-            My work has moved<br />beyond the <em>spreadsheet.</em>
-          </h2></div>
-          <div class="about-copy" data-reveal style="--d: 0.12s">
+        <div class="wrap split">
+          <h2 class="display" id="about-title">I build integrations, internal APIs and partner tools.</h2>
+          <div class="prose">
             <p>
               I'm a <strong>Data Engineer at Ask-to-Print</strong>, a web-to-print company where
               every order travels through a network of suppliers and production partners. My job
-              is to make that network run on data: integrations, pipelines, internal APIs and the
-              tools partners use every day.
+              is to make that network run on data.
             </p>
             <p>
               In 2026 the work grew from scripts into products: a desktop app, an internal API,
@@ -196,58 +180,41 @@
             </p>
           </div>
         </div>
-
-        <ul class="wrap stats" aria-label="By the numbers">
-          <li class="stat" data-reveal>
-            <span class="stat-num"><span data-counter="10">10</span><span class="plus">+</span></span>
-            <p>supplier integrations, via APIs and browser automation</p>
-          </li>
-          <li class="stat" data-reveal style="--d: 0.08s">
-            <span class="stat-num"><span data-counter="300">300</span><span class="plus">+</span></span>
-            <p>automated tests guarding the partner shipping app</p>
-          </li>
-          <li class="stat" data-reveal style="--d: 0.16s">
-            <span class="stat-num"><span data-counter="20">20</span><span class="plus">+</span></span>
-            <p>ETL pipelines built and maintained in SQL Server</p>
-          </li>
-          <li class="stat" data-reveal style="--d: 0.24s">
-            <span class="stat-num"><span data-counter="15">15</span><span class="plus">+</span></span>
-            <p>partner data integrations led end to end</p>
-          </li>
-        </ul>
       </section>
 
-      <!-- ───────────────────────── WORK ───────────────────────── -->
+      <!-- ───────────────────────── PROJECTS ───────────────────────── -->
       <section class="section work" id="work" aria-labelledby="work-title">
         <div class="wrap">
-          <header class="sec-head" data-reveal>
-            <p class="tag-label">02 / SELECTED WORK</p>
-            <h2 class="display" id="work-title">What I’ve been <em>building.</em></h2>
-            <p class="sec-sub">
+          <header class="sec-head split">
+            <h2 class="display" id="work-title">What I’ve been building</h2>
+            <p>
               Most of it lives in private repos at work, so here's the shape of each project
               rather than the source.
             </p>
           </header>
 
-          <div class="bento">
-            <article class="card card--feature" id="partner-platform" data-reveal>
-              <div class="card-top">
-                <span class="chip">FEATURED PROJECT · 01</span>
-                <span>v0.1.13 · Windows</span>
-              </div>
-              <h3 class="feature-title">Partner Shipping Platform</h3>
-              <p>
-                A desktop app production partners use to see what's due, print shipping labels
-                and export the daily carrier manifest, backed by a gateway API and an internal
-                admin panel. Built spec-first, with every trade-off recorded in a decision log.
+          <article class="card card--feature" id="partner-platform">
+            <div class="feature-copy">
+              <h3>Partner platform</h3>
+              <p class="feature-lead">
+                More than ten production partners use this Windows app every day. It has prevented
+                mistakes and saved a lot of time.
               </p>
+              <p>
+                Partners see their orders, update the status, print shipping labels, export the
+                daily carrier manifest and contact support in one place. Behind it are a gateway API
+                and an internal admin panel. I started from a written spec and recorded every
+                trade-off in a decision log.
+              </p>
+            </div>
+            <div class="feature-detail">
               <div
                 class="arch"
                 role="img"
                 aria-label="Architecture: the desktop app talks only to the gateway API over HTTPS with a token; the gateway reaches orders, the shipping API and storage."
               >
                 <span class="node">Desktop app</span>
-                <span class="wire"><i>HTTPS · JWT</i></span>
+                <span class="wire"><i>HTTPS + JWT</i></span>
                 <span class="node node--core">Gateway API</span>
                 <span class="wire"></span>
                 <span class="node-stack">
@@ -257,119 +224,106 @@
                 </span>
               </div>
               <ul class="facts">
-                <li><b>300+</b> tests</li>
-                <li><b>100%</b> core coverage</li>
-                <li><b>0</b> secrets in the client</li>
-                <li><b>PT/EN</b> light &amp; dark</li>
+                <li><b>10+</b> partners, every day</li>
+                <li><b>300+</b> automated tests</li>
+                <li><b>2</b> languages</li>
               </ul>
-              <div class="train" role="img" aria-label="Fourteen releases so far, from v0.1.0 to v0.1.13">
-                <span class="train-label">v0.1.0</span>
-                <span class="train-track" aria-hidden="true">
-                  <i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i><i style="--n: 6"></i><i style="--n: 7"></i><i style="--n: 8"></i><i style="--n: 9"></i><i style="--n: 10"></i><i style="--n: 11"></i><i style="--n: 12"></i><i style="--n: 13"></i>
-                </span>
-                <span>v0.1.13</span>
-              </div>
               <ul class="tags">
                 <li>PySide6</li><li>FastAPI</li><li>Nuitka</li><li>OpenAPI</li><li>pytest</li><li>SQL Server</li>
               </ul>
-            </article>
+            </div>
+          </article>
 
-            <article class="card card--butter" id="supplier-integrations" data-reveal style="--d: 0.08s">
-              <span class="project-index">02 / AUTOMATION</span><h3 class="card-big">Supplier<br /><em>integrations.</em></h3>
+          <article class="card card--butter split" id="supplier-integrations">
+            <h3>Supplier integrations</h3>
+            <div>
               <p>
-                Ordering, stock and price feeds: REST APIs where suppliers have them,
-                Selenium-driven checkouts where they don't. Every run is logged and written back
-                to the order history.
+                Orders, stock and prices from more than ten suppliers. REST APIs where they exist,
+                browser automation with Selenium where they don't. Every run is logged and written
+                back to the order history.
               </p>
               <ul class="tags"><li>Python</li><li>Selenium</li><li>REST</li><li>T-SQL</li></ul>
-            </article>
+            </div>
+          </article>
 
-            <article class="card" data-reveal style="--d: 0.16s">
-              <span class="project-index">03 / BACKEND</span>
+          <ul class="project-list">
+            <li class="split">
               <h3>Internal platform API</h3>
-              <p>
-                FastAPI service for order files on S3, job-ticket PDFs, ZIP bundles and partner
-                webhooks. Scoped API keys; runs as a Windows service with auto-renewed TLS.
-              </p>
-              <ul class="tags"><li>FastAPI</li><li>WeasyPrint</li><li>AWS S3</li><li>pyodbc</li></ul>
-            </article>
-
-            <article class="card" id="shipping-tests" data-reveal>
-              <span class="project-index">04 / QUALITY</span>
-              <h3>Shipping API test battery</h3>
-              <p>
-                A pytest suite that tries to break a GraphQL shipment API: Hypothesis-generated
-                inputs, concurrency races, cleanup checks and a read-only Locust load profile.
-              </p>
-              <ul class="tags"><li>pytest</li><li>Hypothesis</li><li>GraphQL</li><li>Locust</li><li>Postman</li></ul>
-            </article>
-
-            <article class="card" data-reveal style="--d: 0.08s">
-              <span class="project-index">05 / OPERATIONS</span>
-              <h3>Smart pricing engine</h3>
-              <p>
-                Pulls price candidates from the storefront API, picks each product's default
-                quantity by unit-price rules, then publishes start prices and sort order. Excel
-                and VBA front-ends with full change history.
-              </p>
-              <ul class="tags"><li>Python</li><li>T-SQL</li><li>VBA</li></ul>
-            </article>
-
-            <article class="card" data-reveal style="--d: 0.16s">
-              <span class="project-index">06 / WEB</span>
+              <div>
+                <p>
+                  FastAPI service for order files on S3, job-ticket PDFs, ZIP bundles and partner
+                  webhooks. Scoped API keys; runs as a Windows service with auto-renewed TLS.
+                </p>
+                <ul class="tags"><li>FastAPI</li><li>WeasyPrint</li><li>AWS S3</li><li>pyodbc</li></ul>
+              </div>
+            </li>
+            <li class="split" id="shipping-tests">
+              <h3>Shipping API test suite</h3>
+              <div>
+                <p>
+                  A pytest suite that tries to break a GraphQL shipment API: Hypothesis-generated
+                  inputs, concurrency races, cleanup checks and a read-only Locust load profile.
+                </p>
+                <ul class="tags"><li>pytest</li><li>Hypothesis</li><li>GraphQL</li><li>Locust</li><li>Postman</li></ul>
+              </div>
+            </li>
+            <li class="split">
+              <h3>Pricing rules engine</h3>
+              <div>
+                <p>
+                  Pulls price candidates from the storefront API, picks each product's default
+                  quantity by unit-price rules, then publishes start prices and sort order. Excel
+                  and VBA front-ends with full change history.
+                </p>
+                <ul class="tags"><li>Python</li><li>T-SQL</li><li>VBA</li></ul>
+              </div>
+            </li>
+            <li class="split">
               <h3>Storefront quality &amp; SEO</h3>
-              <p>
-                Product JSON-LD generated in T-SQL, Google Merchant feeds synced from SQL, and a
-                Playwright crawler that sweeps the sitemap for console errors and broken requests.
-              </p>
-              <ul class="tags"><li>Playwright</li><li>JSON-LD</li><li>Google APIs</li><li>Node.js</li></ul>
-            </article>
-          </div>
+              <div>
+                <p>
+                  Product JSON-LD generated in T-SQL, Google Merchant feeds synced from SQL, and a
+                  Playwright crawler that sweeps the sitemap for console errors and broken requests.
+                </p>
+                <ul class="tags"><li>Playwright</li><li>JSON-LD</li><li>Google APIs</li><li>Node.js</li></ul>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
       <!-- ───────────────────────── APPROACH ───────────────────────── -->
       <section class="section approach" id="approach" aria-labelledby="approach-title">
         <div class="wrap">
-          <header class="sec-head sec-head--split" data-reveal>
-            <div>
-              <p class="tag-label">03 / THE APPROACH</p>
-              <h2 class="display" id="approach-title">The decisions<br /><em>behind the code.</em></h2>
-            </div>
+          <header class="sec-head split">
+            <h2 class="display" id="approach-title">The decisions behind the code</h2>
             <p>
               My bigger builds start as a written spec, not a script, and every trade-off ends
               up somewhere I can point to. Boring releases are the goal.
             </p>
           </header>
 
-          <div class="approach-grid">
-            <ol class="loop">
-              <li class="step" data-reveal>
-                <span class="step-n">01</span>
+          <div class="split">
+            <ol class="steps">
+              <li>
                 <h3>Spec it</h3>
                 <p>
                   Context, stack and non-negotiables, written down first. The partner app's brief
                   was a 21&nbsp;kB document before a single line of code existed.
                 </p>
               </li>
-              <li class="step" data-reveal style="--d: 0.08s">
-                <span class="step-n">02</span>
+              <li>
                 <h3>Ship small</h3>
-                <p>
-                  Small, versioned increments with modern tooling, AI-assisted where it helps:
-                  v0.1.0 to v0.1.13 so far.
-                </p>
+                <p>Small, versioned releases with modern tooling, AI-assisted where it helps.</p>
               </li>
-              <li class="step" data-reveal style="--d: 0.16s">
-                <span class="step-n">03</span>
+              <li>
                 <h3>Decide on paper</h3>
                 <p>
                   Every trade-off lands in a decision log. If I can't explain it, it doesn't
                   ship.
                 </p>
               </li>
-              <li class="step" data-reveal style="--d: 0.24s">
-                <span class="step-n">04</span>
+              <li>
                 <h3>Verify</h3>
                 <p>
                   Tests, strict typing, linting, the API contract and light/dark screenshots gate
@@ -378,8 +332,8 @@
               </li>
             </ol>
 
-            <aside class="doc" data-reveal style="--d: 0.2s" aria-label="Excerpt from a decision log">
-              <div class="doc-bar"><span>DECISIONS.md</span><span>excerpt · translated</span></div>
+            <aside class="doc" aria-label="Excerpt from a decision log">
+              <div class="doc-bar"><span>DECISIONS.md</span><span>Excerpt, translated</span></div>
               <div class="doc-body">
                 <p class="h">## v0.1.6 — Box permissions per partner</p>
                 <p class="li">One <code>can_edit_boxes</code> flag controls quantity, weight and dimensions. Admin-only, every change audited.</p>
@@ -399,36 +353,30 @@
       <!-- ───────────────────────── EXPERIENCE ───────────────────────── -->
       <section class="section exp" id="experience" aria-labelledby="exp-title">
         <div class="wrap exp-grid">
-          <header class="sec-head sticky" data-reveal>
-            <p class="tag-label">04 / THE JOURNEY</p>
-            <h2 class="display" id="exp-title">How I <em>got here.</em></h2>
-            <p class="sec-sub">
+          <header class="sticky">
+            <h2 class="display" id="exp-title">How I got here</h2>
+            <p>
               Reporting at Fujitsu, campaigns at G2 Esports, ETL at BIZAY. Today, I build
               the integrations and internal software at Ask-to-Print.
             </p>
           </header>
 
-          <ol>
-            <li class="commit" data-reveal>
-              <p class="commit-meta">
-                <span class="ref">CURRENT</span>
-                <span>Dec 2024 — now · Lisbon, hybrid</span>
-              </p>
-              <h3>Data Engineer <span>@ Ask-to-Print</span></h3>
+          <ol class="jobs">
+            <li>
+              <p class="job-meta"><span class="ref">Current</span> <span>Dec 2024 — now · Lisbon, hybrid</span></p>
+              <h3>Data Engineer <span>Ask-to-Print</span></h3>
               <ul>
                 <li>Own end-to-end technical execution: integrations, automation, internal tools and website changes.</li>
-                <li>Built a partner shipping platform (desktop app, gateway API and admin panel), from written spec to Windows installer.</li>
+                <li>Built the platform that 10+ production partners use every day to manage orders, print shipping labels and contact support, from written spec to Windows installer.</li>
                 <li>Automated ordering, stock and price feeds with 10+ suppliers through REST APIs and browser automation.</li>
                 <li>Run an internal FastAPI service for order files, job-ticket PDFs and partner webhooks.</li>
                 <li>Design pricing and operational rules across 5+ systems, with audit history and API-sourced price selection.</li>
                 <li>Coordinate website delivery with external developers, from requirements through release QA.</li>
               </ul>
             </li>
-            <li class="commit" data-reveal>
-              <p class="commit-meta">
-                <span>Oct 2022 — Nov 2024 · Portugal, remote</span>
-              </p>
-              <h3>Data Analyst <span>@ BIZAY</span></h3>
+            <li>
+              <p class="job-meta">Oct 2022 — Nov 2024 · Portugal, remote</p>
+              <h3>Data Analyst <span>BIZAY</span></h3>
               <ul>
                 <li>Built and maintained 20+ ETL pipelines into SQL Server, with validation rules and data quality checks.</li>
                 <li>Improved SQL Server performance through query optimisation and data model refinements.</li>
@@ -436,114 +384,72 @@
                 <li>Led technical data integrations with 15+ partners.</li>
               </ul>
             </li>
-            <li class="commit" data-reveal>
-              <p class="commit-meta">
-                <span>2020 — 2022 · Remote</span>
-              </p>
-              <h3>Social Media Specialist <span>@ G2 Esports</span></h3>
-              <p class="msg">
+            <li>
+              <p class="job-meta">2020 — 2022 · Remote</p>
+              <h3>Social Media Specialist <span>G2 Esports</span></h3>
+              <p>
                 Paid social campaigns and analytics for the Turkish and Brazilian markets, with
                 performance reporting for stakeholders.
               </p>
             </li>
-            <li class="commit" data-reveal>
-              <p class="commit-meta">
-                <span>2018 — 2020 · Lisbon</span>
-              </p>
-              <h3>Junior Data Analyst <span>@ Fujitsu</span></h3>
-              <p class="msg">Power BI and MySQL reporting on incidents, alerts, SLA compliance and escalation trends.</p>
+            <li>
+              <p class="job-meta">2018 — 2020 · Lisbon</p>
+              <h3>Junior Data Analyst <span>Fujitsu</span></h3>
+              <p>Power BI and MySQL reporting on incidents, alerts, SLA compliance and escalation trends.</p>
             </li>
-            <li class="commit" data-reveal>
-              <p class="commit-meta">
-                <span>2013 — 2019 · Lisbon</span>
-              </p>
-              <h3>MSc &amp; BSc, Computer Science and Engineering <span>@ Instituto Superior Técnico</span></h3>
+            <li>
+              <p class="job-meta">2013 — 2019 · Lisbon</p>
+              <h3>MSc &amp; BSc, Computer Science and Engineering <span>Instituto Superior Técnico</span></h3>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- ───────────────────────── STACK ───────────────────────── -->
+      <!-- ───────────────────────── TOOLS ───────────────────────── -->
       <section class="section stack" id="stack" aria-labelledby="stack-title">
         <div class="wrap">
-          <header class="sec-head" data-reveal>
-            <p class="tag-label">05 / THE TOOLKIT</p>
-            <h2 class="display" id="stack-title">On my <em>workbench.</em></h2>
+          <header class="sec-head split">
+            <h2 class="display" id="stack-title">Tools I use</h2>
+            <p class="stack-lead">Mainly Python and SQL. The rest depends on the job.</p>
           </header>
-          <div class="stack-grid">
-            <div class="stack-group" data-reveal>
-              <h3># languages</h3>
-              <ul class="pills"><li>Python</li><li>T-SQL</li><li>JavaScript</li><li>VBA</li><li>HTML/CSS</li></ul>
-            </div>
-            <div class="stack-group" data-reveal style="--d: 0.06s">
-              <h3># apis &amp; backend</h3>
-              <ul class="pills"><li>FastAPI</li><li>Pydantic</li><li>httpx</li><li>REST</li><li>GraphQL</li><li>Webhooks</li></ul>
-            </div>
-            <div class="stack-group stack-group--hl" data-reveal style="--d: 0.12s">
-              <h3># data</h3>
-              <ul class="pills"><li>SQL Server</li><li>MariaDB</li><li>SSIS</li><li>ETL</li><li>Power BI</li></ul>
-            </div>
-            <div class="stack-group" data-reveal style="--d: 0.18s">
-              <h3># workflow</h3>
-              <ul class="pills"><li>Spec-first</li><li>Decision logs</li><li>Code review</li><li>AI-assisted dev</li></ul>
-            </div>
-            <div class="stack-group" data-reveal>
-              <h3># automation</h3>
-              <ul class="pills"><li>Selenium</li><li>Playwright</li><li>UiPath</li><li>FTP</li><li>Windows services</li></ul>
-            </div>
-            <div class="stack-group" data-reveal style="--d: 0.06s">
-              <h3># quality</h3>
-              <ul class="pills"><li>pytest</li><li>Hypothesis</li><li>mypy</li><li>ruff</li><li>Postman</li><li>Locust</li></ul>
-            </div>
-            <div class="stack-group" data-reveal style="--d: 0.12s">
-              <h3># desktop &amp; docs</h3>
-              <ul class="pills"><li>PySide6</li><li>Nuitka</li><li>Inno Setup</li><li>WeasyPrint</li><li>ReportLab</li></ul>
-            </div>
-            <div class="stack-group" data-reveal style="--d: 0.18s">
-              <h3># cloud &amp; ops</h3>
-              <ul class="pills"><li>AWS S3</li><li>IIS</li><li>TLS / ACME</li><li>Git</li><li>Google APIs</li></ul>
-            </div>
-          </div>
+          <dl class="stack-grid">
+            <div><dt>Languages</dt><dd>Python, T-SQL, JavaScript, VBA, HTML/CSS</dd></div>
+            <div><dt>APIs and backend</dt><dd>FastAPI, Pydantic, httpx, REST, GraphQL, webhooks</dd></div>
+            <div><dt>Data</dt><dd>SQL Server, MariaDB, SSIS, ETL, Power BI</dd></div>
+            <div><dt>Automation</dt><dd>Selenium, Playwright, UiPath, FTP, Windows services</dd></div>
+            <div><dt>Quality</dt><dd>pytest, Hypothesis, mypy, ruff, Postman, Locust</dd></div>
+            <div><dt>Desktop and documents</dt><dd>PySide6, Nuitka, Inno Setup, WeasyPrint, ReportLab</dd></div>
+            <div><dt>Cloud and operations</dt><dd>AWS S3, IIS, TLS / ACME, Git, Google APIs</dd></div>
+            <div><dt>Way of working</dt><dd>Spec before code, decision logs, code review, AI-assisted development</dd></div>
+          </dl>
         </div>
       </section>
 
       <!-- ───────────────────────── CONTACT ───────────────────────── -->
       <section class="section contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
-          <p class="contact-label">06 / LET’S CONNECT</p>
-          <h2 class="contact-title" id="contact-title" data-reveal>
-            What are you<br /><em>working on?</em>
-          </h2>
-          <div class="contact-intro"><p>Tell me about it.<br />You can reach me here.</p><span aria-hidden="true">↙</span></div>
+          <h2 class="contact-title" id="contact-title">Get in touch</h2>
+          <p class="contact-intro">If something here is relevant to your team, or you’d like to talk about a project, write to me.</p>
           <button class="email-big" type="button" data-copy="andrefbmonteiro@gmail.com">
             <span class="email-addr">andrefbmonteiro@gmail.com</span>
             <span class="email-hint" data-copy-label>click to copy</span>
           </button>
-          <div class="contact-cards">
-            <a class="ccard" href="mailto:andrefbmonteiro@gmail.com">
-              <span>email</span><strong>Say hello <i aria-hidden="true">↗</i></strong>
-            </a>
-            <a class="ccard" href="https://www.linkedin.com/in/andrefbmonteiro" target="_blank" rel="noopener noreferrer">
-              <span>linkedin</span><strong>andrefbmonteiro <i aria-hidden="true">↗</i></strong>
-            </a>
-            <a class="ccard" href="https://github.com/AndreFBM" target="_blank" rel="noopener noreferrer">
-              <span>github</span><strong>AndreFBM <i aria-hidden="true">↗</i></strong>
-            </a>
-            <a class="ccard" href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">
-              <span>cv · pdf</span><strong>Download <i aria-hidden="true">↓</i></strong>
-            </a>
-          </div>
+          <ul class="contact-links">
+            <li><a href="mailto:andrefbmonteiro@gmail.com">Send an email</a></li>
+            <li><a href="https://www.linkedin.com/in/andrefbmonteiro" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://github.com/AndreFBM" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="assets/Andre_Monteiro_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a></li>
+          </ul>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-row">
+      <div class="wrap">
         <p>© <span data-year>2026</span> André Monteiro · Lisbon</p>
         <p>Portuguese (native) · English (full professional)</p>
-        <p>Press <kbd data-kbd>Ctrl K</kbd> to jump anywhere</p>
+        <p class="footer-keys">Press <kbd data-kbd>Ctrl K</kbd> to jump anywhere</p>
       </div>
-      <div class="wrap footer-signoff"><a href="#top" aria-label="Back to top">André Monteiro<span aria-hidden="true">↗</span></a><p>André Monteiro<br />Lisbon, Portugal</p></div>
     </footer>
 
     <dialog class="palette" data-palette aria-label="Command palette">
